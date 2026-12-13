@@ -95,6 +95,65 @@ body.light-mode .modal-backdrop{background:#18223866}
   .project-qr-title{margin:0 0 12px;font-weight:700;}
   .project-qr img{display:block;width:180px;height:180px;max-width:100%;margin:0 auto 12px;padding:8px;background:#fff;border-radius:10px;box-sizing:border-box;}
   .project-qr a{display:block;overflow-wrap:anywhere;font-size:.92rem;}
+/* NEXT MONEY アップデート: 新セクション */
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.panel.wide{grid-column:1/-1}
+.panel h2{font-size:1.12rem;margin:0 0 6px}
+.panel .sub{color:var(--muted);font-size:.84rem;line-height:1.55;margin:0 0 14px}
+.big-num{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:850;margin:6px 0}
+.big-num.warn-gold{color:var(--gold)}
+.big-num.warn-red{color:#ff7b7b}
+body.light-mode .big-num.warn-red{color:#c62828}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.form-grid .full{grid-column:1/-1}
+.form-grid label{display:block;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:5px}
+.btn.small{padding:7px 11px;border-radius:10px;font-size:.85rem}
+.btn.danger{background:#5a2430;border-color:#8a3a4a;color:#ffd7dd}
+body.light-mode .btn.danger{background:#fde8ec;border-color:#f0b7c2;color:#8e2438}
+.btn.green{background:var(--green);border-color:transparent;color:#0b241a}
+body.light-mode .btn.green{color:#fff}
+.list{display:flex;flex-direction:column;gap:9px}
+.item{display:flex;align-items:center;gap:11px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;min-width:0}
+.item .grow{flex:1;min-width:0}
+.item .title{font-weight:750;overflow-wrap:anywhere}
+.item .meta{color:var(--muted);font-size:.78rem;margin-top:2px;overflow-wrap:anywhere}
+.item .amt{font-weight:850;white-space:nowrap}
+.amt.in{color:var(--green)}.amt.out{color:#ff9d9d}
+body.light-mode .amt.out{color:#c62828}
+.empty{color:var(--muted);font-size:.88rem;padding:10px 2px}
+.summary-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-weight:800}
+.bar-row{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;margin:7px 0;font-size:.85rem}
+.bar{height:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:999px}
+.goal-progress{height:16px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:9px 0}
+.goal-progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:999px;transition:width .4s}
+.banner{margin-top:18px;background:linear-gradient(120deg,#3a2f10,#2a2410);border:1px solid var(--gold);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
+body.light-mode .banner{background:linear-gradient(120deg,#fff6da,#fffdf2)}
+.banner h2{margin:0 0 10px;font-size:1.12rem}
+.banner .item{background:transparent}
+.banner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cal-head strong{font-size:1.05rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-dow{text-align:center;color:var(--muted);font-size:.75rem;font-weight:800;padding:4px 0}
+.cal-cell{min-height:58px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:6px;font-size:.85rem;font-weight:700;min-width:0}
+.cal-cell.other{opacity:.38}
+.cal-cell.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cal-marks{font-size:.78rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.legend{color:var(--muted);font-size:.8rem;margin-top:10px;line-height:1.6}
+#simCanvas{width:100%;height:230px;display:block}
+input[type=range]{padding:0;accent-color:var(--blue)}
+.sim-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.sim-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:.9rem;line-height:1.65}
+.rank-title{font-size:1.35rem;font-weight:850;margin:6px 0}
+.confetti-piece{position:fixed;top:-16px;z-index:20;pointer-events:none;border-radius:3px;animation:confetti-fall linear forwards}
+@keyframes confetti-fall{to{transform:translateY(105vh) rotate(720deg);opacity:.85}}
+body.mobile-mode .section-grid{grid-template-columns:1fr}
+body.mobile-mode .form-grid{grid-template-columns:1fr}
+body.mobile-mode .sim-compare{grid-template-columns:1fr}
+body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
+@media(max-width:650px){.section-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.sim-compare{grid-template-columns:1fr}.panel{padding:18px}.cal-cell{min-height:50px;padding:4px;font-size:.78rem}.bar-row{grid-template-columns:minmax(74px,110px) 1fr auto}}
 </style>
 </head>
 <body>
@@ -120,7 +179,7 @@ body.light-mode .modal-backdrop{background:#18223866}
     <div>
       <div class="eyebrow">CURRENT BALANCE · 現在の所持金</div>
       <div class="balance-amount" id="currentBalance">¥0</div>
-      <div class="balance-note">設定からいつでも変更できます</div>
+      <div class="balance-note">収支記録で自動増減💸 設定からも変更できるよ⚙️✨</div>
     </div>
     </div>
     <div class="coin" aria-hidden="true">🪙</div>
@@ -159,7 +218,93 @@ body.light-mode .modal-backdrop{background:#18223866}
       </div>
     </section>
   </main>
-  <footer><span>💾 設定はこのブラウザに保存されます</span><span id="saveStatus">まだ変更はありません</span></footer>
+  <section class="banner" id="pendingBanner" hidden aria-live="polite">
+    <h2>🎉💰 お小遣いの日が来たよ！！受け取った？？👀✨</h2>
+    <div class="list" id="pendingList"></div>
+  </section>
+
+  <div class="section-grid">
+    <section class="panel" aria-labelledby="budgetTitle">
+      <h2 id="budgetTitle">🧮💸 1日あたり予算</h2>
+      <p class="sub">次のお小遣いまで、1日に使える目安だよ！！😎✨</p>
+      <div class="big-num" id="budgetPerDay">¥0</div>
+      <div class="sub" id="budgetNote"></div>
+      <div class="summary-row"><span>🛍️ 今日使った額：<span id="todaySpent">¥0</span></span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="gameTitle">
+      <h2 id="gameTitle">🐷🔥 貯金ゲーム</h2>
+      <p class="sub">使わなかった日を積み重ねて、貯金ランクを上げよう！！👑✨</p>
+      <div class="rank-title" id="rankTitle">🌱 はじめの一歩</div>
+      <div class="sub" id="rankNote"></div>
+      <div class="summary-row"><span id="streakText">🔥 使わなかった連続：0日</span></div>
+      <button class="btn green" id="noSpendBtn" type="button">🙌 今日は使わなかった！</button>
+    </section>
+
+    <section class="panel wide" aria-labelledby="txTitle">
+      <h2 id="txTitle">📝💸 収支記録</h2>
+      <p class="sub">使った／もらったを記録すると、所持金が自動で増減するよ！！🧾✨ 所持金より多くは使えない仕様だよ（マイナス防止🛡️）。</p>
+      <div class="form-grid">
+        <div><label for="txType">種類</label><select id="txType"><option value="out">💸 使った</option><option value="in">💰 もらった</option></select></div>
+        <div><label for="txAmount">金額（円）</label><input id="txAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="例：300"></div>
+        <div><label for="txCategory">カテゴリ</label><select id="txCategory"></select></div>
+        <div><label for="txDate">日付</label><input id="txDate" type="date"></div>
+        <div class="full"><label for="txMemo">メモ（任意）</label><input id="txMemo" type="text" maxlength="80" placeholder="例：ガチャ、ジュース、お手伝い"></div>
+        <div class="full"><button class="btn primary" id="txAddBtn" type="button">➕ 記録する！</button></div>
+      </div>
+      <div class="summary-row"><span>📅 今月の収入：<span id="monthIn">¥0</span></span><span>📅 今月の支出：<span id="monthOut">¥0</span></span></div>
+      <div id="catBars"></div>
+      <div class="list" id="txList" style="margin-top:14px"></div>
+    </section>
+
+    <section class="panel wide" aria-labelledby="goalTitle">
+      <h2 id="goalTitle">🎯🛍️ 欲しいもの目標</h2>
+      <p class="sub">欲しいものを登録すると、あと何回のお小遣いで買えるか・買える日の予測が出るよ！！🤯🔥</p>
+      <div class="form-grid">
+        <div><label for="goalName">欲しいもの</label><input id="goalName" type="text" maxlength="60" placeholder="例：新しいコントローラー"></div>
+        <div><label for="goalEmoji">絵文字（任意）</label><input id="goalEmoji" type="text" maxlength="8" placeholder="🎮"></div>
+        <div><label for="goalPrice">値段（円）</label><input id="goalPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="例：5000"></div>
+        <div style="align-self:end"><button class="btn primary" id="goalAddBtn" type="button">🎯 目標を追加！</button></div>
+      </div>
+      <div class="list" id="goalList"></div>
+    </section>
+
+    <section class="panel wide" aria-labelledby="simTitle">
+      <h2 id="simTitle">📈🚀 未来シミュレーション</h2>
+      <p class="sub">月＋週のお小遣いと臨時収入予定を合算した、今後12か月の所持金の推移だよ！！📊💰 1円も使わなかった場合の予測だよ🧺✨</p>
+      <canvas id="simCanvas" aria-label="今後12か月の所持金推移グラフ"></canvas>
+      <div style="margin-top:14px">
+        <label for="spendSlider" style="font-weight:800">🎚️ 今 <span id="spendLabel">¥0</span> 使ったらどうなる？？🤔</label>
+        <input id="spendSlider" type="range" min="0" max="0" step="100" value="0">
+      </div>
+      <div class="sim-compare">
+        <div class="sim-box" id="simNormal"></div>
+        <div class="sim-box" id="simSpent"></div>
+      </div>
+    </section>
+
+    <section class="panel wide" aria-labelledby="calTitle2">
+      <h2 id="calTitle2">📅💰 お小遣いカレンダー</h2>
+      <p class="sub">お小遣いの日と臨時収入予定がひと目で分かるよ！！👀✨</p>
+      <div class="cal-head">
+        <button class="btn small" id="calPrev" type="button">◀ 前月</button>
+        <strong id="calTitle"></strong>
+        <span><button class="btn small" id="calToday" type="button">今日</button> <button class="btn small" id="calNext" type="button">翌月 ▶</button></span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend">💰 月のお小遣い　🪙 週のお小遣い　🎁 臨時収入予定　金色の枠＝今日✨</div>
+      <h2 style="margin-top:22px">🧧🎁 臨時収入予定</h2>
+      <p class="sub">お年玉みたいな予定を登録すると、カレンダー・シミュレーション・目標予測に反映されるよ！！📈✨ 予定日が来たら受取確認も出るよ🎉</p>
+      <div class="form-grid">
+        <div><label for="planName">名前</label><input id="planName" type="text" maxlength="60" placeholder="例：お年玉"></div>
+        <div><label for="planAmount">金額（円）</label><input id="planAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="例：10000"></div>
+        <div><label for="planDate">予定日</label><input id="planDate" type="date"></div>
+        <div style="align-self:end"><button class="btn primary" id="planAddBtn" type="button">🎁 予定を追加！</button></div>
+      </div>
+      <div class="list" id="planList"></div>
+    </section>
+  </div>
+  <footer><span>💾 設定とデータはこのブラウザに保存されます（設定⑥でバックアップできるよ🛡️）</span><span id="saveStatus">まだ変更はありません</span></footer>
 </div>
 
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -176,7 +321,7 @@ body.light-mode .modal-backdrop{background:#18223866}
       <div class="field"><label for="monthlyNextInput">月のお小遣いの次回日時</label><input id="monthlyNextInput" type="datetime-local"></div>
       <div class="field"><label for="weeklyPeriodInput">週のお小遣いの周期</label><select id="weeklyPeriodInput"><option value="1">1週間ごと</option><option value="2">2週間ごと</option><option value="3">3週間ごと</option><option value="4">4週間ごと</option></select></div>
       <div class="field"><label for="weeklyNextInput">週のお小遣いの次回日時</label><input id="weeklyNextInput" type="datetime-local"></div>
-      <p class="hint">次回日時を設定すると、その日時から指定した周期で次のお小遣いを計算します。</p>
+      <p class="hint">次回日時を設定すると、その日時から指定した周期で次のお小遣いを計算します。日時や周期を変更すると、過去分は遡って加算されません（次の予定日から受取確認が出ます）🛡️✨</p>
     </div>
     <div class="field-group">
       <h3>③ 現在日時の設定（ズレる場合の手動補正）</h3>
@@ -209,6 +354,18 @@ body.light-mode .modal-backdrop{background:#18223866}
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Ftk-sakusya.github.io%2Fnext-money%2F" alt="NEXT MONEYを開くQRコード" width="180" height="180" loading="lazy">
         <a href="https://tk-sakusya.github.io/next-money/" target="_blank" rel="noopener noreferrer">🔗 https://tk-sakusya.github.io/next-money/</a>
       </div>
+    </div>
+        <div class="field-group">
+      <h3>⑥ バックアップ 💾🛡️</h3>
+      <div class="field"><label for="exportBtn">設定＋全データを書き出す</label><button class="btn" id="exportBtn" type="button">⬇️ JSONを保存</button></div>
+      <div class="field"><label for="importFile">バックアップを読み込む</label><input id="importFile" type="file" accept="application/json,.json"></div>
+      <p class="hint">読み込むと今のデータを上書きするよ（確認が出るよ）⚠️ 壊れたファイルは読み込まず、今のデータを守るよ🛡️✨</p>
+    </div>
+    <div class="field-group">
+      <h3>⑦ お小遣い日の通知 🔔💰</h3>
+      <div class="field"><label for="notifyBtn">通知の許可</label><button class="btn" id="notifyBtn" type="button">🔔 通知を許可する</button></div>
+      <p class="hint" id="notifyStatus"></p>
+      <p class="hint">正直に言うと、このページを開いている間だけ通知できるよ🙏 ページを閉じている間は通知できないよ（サーバーなし・0円の限界💦）。開いた時に受取確認バナーが出るから安心してね🎉</p>
     </div>
     <div class="modal-actions"><button class="btn" id="cancelSettings" type="button">キャンセル</button><button class="btn primary" id="saveSettings" type="button">💾 保存する</button></div>
   </div>
@@ -395,6 +552,7 @@ body.light-mode .modal-backdrop{background:#18223866}
     $("currentBalance").textContent = yen(state.balance);
     renderOne("monthly", true, now);
     renderOne("weekly", false, now);
+    if (window.__nmTick) window.__nmTick(now);
   }
   function saveState(showToast = true) {
     try {
@@ -450,11 +608,11 @@ body.light-mode .modal-backdrop{background:#18223866}
   });
   $("monthlyNextInput").addEventListener("change", () => {
     const value = $("monthlyNextInput").value;
-    if (value) { state.monthlyNext = value; saveState(false); }
+    if (value) { state.monthlyNext = value; saveState(false); if (window.__nmResetBaseline) window.__nmResetBaseline("monthly"); }
   });
   $("weeklyNextInput").addEventListener("change", () => {
     const value = $("weeklyNextInput").value;
-    if (value) { state.weeklyNext = value; saveState(false); }
+    if (value) { state.weeklyNext = value; saveState(false); if (window.__nmResetBaseline) window.__nmResetBaseline("weekly"); }
   });
   $("clockModeInput").addEventListener("change", () => {
     $("manualClockFields").style.display = $("clockModeInput").value === "manual" ? "block" : "none";
@@ -488,6 +646,7 @@ body.light-mode .modal-backdrop{background:#18223866}
       alert("日時を入力し、金額は0以上の数字で入力してください。");
       return;
     }
+    const oldMonthlyPeriod = state.monthlyPeriod, oldWeeklyPeriod = state.weeklyPeriod;
     state.monthlyPeriod = Number($("monthlyPeriodInput").value);
     state.weeklyPeriod = Number($("weeklyPeriodInput").value);
     state.monthlyNext = mNext;
@@ -501,8 +660,687 @@ body.light-mode .modal-backdrop{background:#18223866}
       state.manualClock = `${String(cy).padStart(4,"0")}-${String(cm).padStart(2,"0")}-${String(cd).padStart(2,"0")}T${String(ch).padStart(2,"0")}:${String(cmin).padStart(2,"0")}:${String(cs).padStart(2,"0")}`;
       state.manualSetAt = Date.now();
     }
-    closeSettings(); render(); saveState();
+    if (window.__nmResetBaseline) { if (state.monthlyPeriod !== oldMonthlyPeriod) window.__nmResetBaseline("monthly"); if (state.weeklyPeriod !== oldWeeklyPeriod) window.__nmResetBaseline("weekly"); }
+    closeSettings(); render(); saveState(); if (window.__nmRenderAll) window.__nmRenderAll();
   });
+  /* ===== NEXT MONEY アップデート（全8機能） ===== */
+  /*PURE-START*/
+  const NMCore = (() => {
+    const pad = n => String(n).padStart(2, "0");
+    const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+    const parseDateKey = s => {
+      const m = typeof s === "string" && s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      const d = new Date(+m[1], +m[2]-1, +m[3]);
+      return (d.getFullYear() === +m[1] && d.getMonth() === +m[2]-1 && d.getDate() === +m[3]) ? d : null;
+    };
+    const addDaysD = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+    const addMonthsD = (d, n) => {
+      const day = d.getDate(); const r = new Date(d);
+      r.setDate(1); r.setMonth(r.getMonth() + n);
+      const last = new Date(r.getFullYear(), r.getMonth()+1, 0).getDate();
+      r.setDate(Math.min(day, last)); return r;
+    };
+    const occurrenceMs = (anchorMs, period, isMonthly, k) => {
+      const anchor = new Date(anchorMs); const step = Math.max(1, Math.floor(Number(period)) || 1);
+      return (isMonthly ? addMonthsD(anchor, k * step) : addDaysD(anchor, k * step * 7)).getTime();
+    };
+    const estimateK = (anchorMs, period, isMonthly, targetMs) => {
+      const step = Math.max(1, Math.floor(Number(period)) || 1);
+      if (isMonthly) {
+        const a = new Date(anchorMs), t = new Date(targetMs);
+        return Math.floor(((t.getFullYear()-a.getFullYear())*12 + t.getMonth()-a.getMonth()) / step);
+      }
+      return Math.floor((targetMs - anchorMs) / (step * 7 * 86400000));
+    };
+    // fromExclusive より後、toInclusive 以下の受取予定時刻（ms）一覧
+    const occurrencesBetween = (anchorMs, period, isMonthly, fromExclusive, toInclusive, cap = 500) => {
+      if (!Number.isFinite(anchorMs) || toInclusive <= fromExclusive) return [];
+      let k = estimateK(anchorMs, period, isMonthly, fromExclusive) - 2;
+      while (occurrenceMs(anchorMs, period, isMonthly, k) <= fromExclusive) k++;
+      while (occurrenceMs(anchorMs, period, isMonthly, k - 1) > fromExclusive) k--;
+      const out = [];
+      while (out.length < cap) {
+        const t = occurrenceMs(anchorMs, period, isMonthly, k);
+        if (t > toInclusive) break;
+        out.push(t); k++;
+      }
+      return out;
+    };
+    // now 以下で一番新しい受取予定時刻（過去分を遡らないための baseline 用）
+    const latestPastMs = (anchorMs, period, isMonthly, nowMs) => {
+      let k = estimateK(anchorMs, period, isMonthly, nowMs) + 2;
+      while (occurrenceMs(anchorMs, period, isMonthly, k) > nowMs) k--;
+      while (occurrenceMs(anchorMs, period, isMonthly, k + 1) <= nowMs) k++;
+      return occurrenceMs(anchorMs, period, isMonthly, k);
+    };
+    const streakOf = (days, todayKeyStr) => {
+      const set = new Set(Array.isArray(days) ? days : []);
+      let cursor = parseDateKey(todayKeyStr);
+      if (!cursor) return 0;
+      if (!set.has(dateKey(cursor))) cursor = addDaysD(cursor, -1);
+      let n = 0;
+      while (set.has(dateKey(cursor))) { n++; cursor = addDaysD(cursor, -1); }
+      return n;
+    };
+    // events: [{t, amount}] 昇順。買えるまでの受取回数と日付
+    const forecast = (balance, price, events) => {
+      if (balance >= price) return { count: 0, dateMs: null, already: true };
+      let total = balance, count = 0;
+      for (const e of events) {
+        total += e.amount; count++;
+        if (total >= price) return { count, dateMs: e.t, already: false };
+      }
+      return null;
+    };
+    const dailyBudget = (balance, nextMs, nowMs) => {
+      const startOfToday = new Date(nowMs); startOfToday.setHours(0,0,0,0);
+      const startOfNext = new Date(nextMs); startOfNext.setHours(0,0,0,0);
+      const days = Math.max(1, Math.round((startOfNext.getTime() - startOfToday.getTime()) / 86400000));
+      return { days, perDay: Math.floor(Math.max(0, balance) / days) };
+    };
+    // 残高がマイナスになる取引は null（拒否）
+    const applyTx = (balance, type, amount) => {
+      const amt = Math.floor(Number(amount));
+      if (!Number.isFinite(amt) || amt <= 0) return null;
+      const next = type === "in" ? balance + amt : balance - amt;
+      return next < 0 ? null : next;
+    };
+    const makeBackup = (settings, data, exportedAt) => ({ app: "NEXT MONEY", version: 1, exportedAt, settings, data });
+    const validateBackup = o => {
+      if (!o || typeof o !== "object" || o.app !== "NEXT MONEY") return false;
+      const s = o.settings, d = o.data;
+      if (!s || typeof s !== "object" || !d || typeof d !== "object") return false;
+      for (const k of ["monthlyAmount","weeklyAmount","balance"]) {
+        if (!Number.isFinite(Number(s[k])) || Number(s[k]) < 0) return false;
+      }
+      if (typeof s.monthlyNext !== "string" || typeof s.weeklyNext !== "string") return false;
+      for (const k of ["transactions","goals","plans","noSpendDays"]) {
+        if (!Array.isArray(d[k])) return false;
+      }
+      return true;
+    };
+    return { dateKey, parseDateKey, addDaysD, addMonthsD, occurrenceMs, occurrencesBetween, latestPastMs, streakOf, forecast, dailyBudget, applyTx, makeBackup, validateBackup };
+  })();
+  /*PURE-END*/
+
+  const DATA_KEY = "nextMoneyData_v1";
+  const CATEGORIES = {
+    out: ["🎮 ゲーム","📱 ガジェット","🍬 お菓子・ごはん","📚 マンガ・本","🚃 交通","✨ その他支出"],
+    in: ["💰 お小遣い","🧧 お年玉","🧹 お手伝い","🎁 臨時収入","✨ その他収入"]
+  };
+  const RANKS = [
+    [100000,"🌟 伝説の貯金王"],[30000,"🏰 大富豪"],[10000,"👑 貯金王"],[5000,"💰 お金持ち見習い"],
+    [3000,"🐷 貯金ブタさん"],[1000,"🪙 コツコツ貯金家"],[0,"🌱 はじめの一歩"]
+  ];
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const esc = s => String(s ?? "");
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function showToast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  function defaultData() {
+    return { version: 1, transactions: [], goals: [], plans: [], noSpendDays: [],
+      processed: { monthly: null, weekly: null }, snoozed: {}, notified: {} };
+  }
+  function sanitizeData(raw) {
+    const d = defaultData();
+    if (!raw || typeof raw !== "object") return d;
+    if (Array.isArray(raw.transactions)) d.transactions = raw.transactions.filter(t => t && (t.type === "in" || t.type === "out") && Number(t.amount) > 0 && NMCore.parseDateKey(t.date))
+      .map(t => ({ id: esc(t.id) || uid(), type: t.type, amount: Math.floor(Number(t.amount)), category: esc(t.category).slice(0,40), memo: esc(t.memo).slice(0,80), date: t.date }));
+    if (Array.isArray(raw.goals)) d.goals = raw.goals.filter(g => g && Number(g.price) > 0)
+      .map(g => ({ id: esc(g.id) || uid(), name: esc(g.name).slice(0,60), emoji: esc(g.emoji).slice(0,8), price: Math.floor(Number(g.price)), celebrated: !!g.celebrated }));
+    if (Array.isArray(raw.plans)) d.plans = raw.plans.filter(p => p && Number(p.amount) > 0 && NMCore.parseDateKey(p.date))
+      .map(p => ({ id: esc(p.id) || uid(), name: esc(p.name).slice(0,60), amount: Math.floor(Number(p.amount)), date: p.date,
+        status: ["pending","received","skipped"].includes(p.status) ? p.status : "pending" }));
+    if (Array.isArray(raw.noSpendDays)) d.noSpendDays = [...new Set(raw.noSpendDays.filter(s => NMCore.parseDateKey(s)))];
+    if (raw.processed && typeof raw.processed === "object") {
+      for (const k of ["monthly","weekly"]) d.processed[k] = Number.isFinite(Number(raw.processed[k])) && raw.processed[k] !== null ? Number(raw.processed[k]) : null;
+    }
+    if (raw.snoozed && typeof raw.snoozed === "object") d.snoozed = raw.snoozed;
+    if (raw.notified && typeof raw.notified === "object") d.notified = raw.notified;
+    return d;
+  }
+  function loadData() {
+    try { return sanitizeData(JSON.parse(localStorage.getItem(DATA_KEY) || "null")); }
+    catch { return defaultData(); }
+  }
+  let data = loadData();
+  function saveData() {
+    try { localStorage.setItem(DATA_KEY, JSON.stringify(data)); } catch {}
+  }
+  const anchorMs = kind => validDate(kind === "monthly" ? state.monthlyNext : state.weeklyNext).getTime();
+  const periodOf = kind => kind === "monthly" ? state.monthlyPeriod : state.weeklyPeriod;
+  const amountOf = kind => Math.max(0, Math.floor(Number(kind === "monthly" ? state.monthlyAmount : state.weeklyAmount) || 0));
+  // 初回起動・設定変更時は過去分を遡って付与しない（baseline）
+  const resetBaseline = kind => {
+    data.processed[kind] = NMCore.latestPastMs(anchorMs(kind), periodOf(kind), kind === "monthly", getReferenceNow().getTime());
+    saveData();
+  };
+  for (const kind of ["monthly","weekly"]) if (data.processed[kind] === null) resetBaseline(kind);
+
+  function confetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#79a7ff","#65e0b0","#ffd166","#ff8fab","#b388ff"];
+    for (let i = 0; i < 80; i++) {
+      const p = el("div", "confetti-piece");
+      const size = 6 + Math.random() * 7;
+      p.style.left = (Math.random() * 100) + "vw";
+      p.style.width = size + "px"; p.style.height = (size * 0.6) + "px";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+      p.style.animationDelay = (Math.random() * 0.4) + "s";
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 3800);
+    }
+  }
+
+  /* --- 1. 受取確認（自動加算＋履歴・二重加算防止） --- */
+  function pendingItems(now) {
+    const items = [];
+    for (const kind of ["monthly","weekly"]) {
+      const occ = NMCore.occurrencesBetween(anchorMs(kind), periodOf(kind), kind === "monthly", data.processed[kind], now.getTime());
+      if (occ.length && !(data.snoozed[kind] > Date.now())) {
+        items.push({ key: kind, kind, count: occ.length, total: occ.length * amountOf(kind), last: occ[occ.length-1],
+          label: kind === "monthly" ? "📅 月のお小遣い" : "🗓️ 週のお小遣い" });
+      }
+    }
+    const todayKey = NMCore.dateKey(now);
+    for (const plan of data.plans) {
+      if (plan.status === "pending" && plan.date <= todayKey && !(data.snoozed["plan:" + plan.id] > Date.now())) {
+        items.push({ key: "plan:" + plan.id, kind: "plan", plan, count: 1, total: plan.amount, label: "🎁 " + plan.name });
+      }
+    }
+    return items;
+  }
+  let pendingSignature = "";
+  function refreshPending(force) {
+    const now = getReferenceNow();
+    const items = pendingItems(now);
+    const sig = JSON.stringify(items.map(i => [i.key, i.count, i.total]));
+    if (!force && sig === pendingSignature) return;
+    pendingSignature = sig;
+    const banner = $("pendingBanner"), list = $("pendingList");
+    list.replaceChildren();
+    banner.hidden = items.length === 0;
+    for (const item of items) {
+      const row = el("div", "item");
+      const grow = el("div", "grow");
+      grow.appendChild(el("div", "title", `${item.label}　${yen(item.total)}${item.count > 1 ? `（${item.count}回分まとめて！）` : ""}`));
+      grow.appendChild(el("div", "meta", "受け取ったら所持金に足して、収支記録にも残すよ🧾✨"));
+      row.appendChild(grow);
+      const actions = el("div", "banner-actions");
+      const yes = el("button", "btn green small", "🎉 受け取った！"); yes.type = "button";
+      const no = el("button", "btn small", "😢 もらえなかった"); no.type = "button";
+      const later = el("button", "btn small", "⏰ まだ"); later.type = "button";
+      yes.addEventListener("click", () => settlePending(item, true));
+      no.addEventListener("click", () => settlePending(item, false));
+      later.addEventListener("click", () => { data.snoozed[item.key] = Date.now() + 3 * 3600000; saveData(); pendingSignature = ""; refreshPending(true); showToast("⏰ オッケー、また後で聞くね！"); });
+      actions.append(yes, no, later);
+      row.appendChild(actions);
+      list.appendChild(row);
+    }
+  }
+  function settlePending(item, received) {
+    // 先に処理済みにしてから加算する（二重加算防止）
+    if (item.kind === "plan") {
+      const plan = data.plans.find(p => p.id === item.plan.id);
+      if (!plan || plan.status !== "pending") { refreshPending(true); return; }
+      plan.status = received ? "received" : "skipped";
+    } else {
+      if (data.processed[item.kind] >= item.last) { refreshPending(true); return; }
+      data.processed[item.kind] = item.last;
+    }
+    delete data.snoozed[item.key];
+    if (received && item.total > 0) {
+      state.balance = Math.max(0, Math.floor(Number(state.balance) || 0)) + item.total;
+      data.transactions.push({ id: uid(), type: "in", amount: item.total,
+        category: item.kind === "plan" ? "🎁 臨時収入" : "💰 お小遣い",
+        memo: item.kind === "plan" ? item.plan.name : (item.kind === "monthly" ? "月のお小遣い" : "週のお小遣い") + (item.count > 1 ? `×${item.count}回分` : ""),
+        date: NMCore.dateKey(getReferenceNow()) });
+      saveState(false);
+      confetti();
+      showToast(`🎉💰 ${yen(item.total)} ゲット！！所持金に足したよ✨`);
+    } else {
+      showToast(received ? "✅ 受け取り済みにしたよ！" : "😢 オッケー、もらえなかったことにしたよ");
+    }
+    saveData(); render(); renderAll();
+  }
+
+  /* --- 2. 収支記録 --- */
+  function addTransaction(type, amount, category, memo, date) {
+    const next = NMCore.applyTx(Math.max(0, Math.floor(Number(state.balance) || 0)), type, amount);
+    if (next === null) {
+      alert(type === "out" ? "💸 所持金より多くは使えないよ！金額を確認してね🙏" : "金額を確認してね🙏");
+      return false;
+    }
+    state.balance = next;
+    data.transactions.push({ id: uid(), type, amount: Math.floor(Number(amount)), category, memo, date });
+    if (type === "out" && date === NMCore.dateKey(getReferenceNow())) {
+      data.noSpendDays = data.noSpendDays.filter(d => d !== date);
+    }
+    saveState(false); saveData(); render(); renderAll();
+    return true;
+  }
+  function deleteTransaction(id) {
+    const tx = data.transactions.find(t => t.id === id);
+    if (!tx) return;
+    const balance = Math.max(0, Math.floor(Number(state.balance) || 0));
+    const next = tx.type === "in" ? balance - tx.amount : balance + tx.amount;
+    if (next < 0) { alert("🛡️ この収入を消すと所持金がマイナスになっちゃう！先に設定で所持金を直してね🙏"); return; }
+    if (!confirm("この記録を消して、所持金も元に戻す？？🗑️")) return;
+    state.balance = next;
+    data.transactions = data.transactions.filter(t => t.id !== id);
+    saveState(false); saveData(); render(); renderAll();
+    showToast("🗑️ 消したよ！所持金も戻したよ✨");
+  }
+  function fillCategories() {
+    const sel = $("txCategory");
+    sel.replaceChildren();
+    for (const c of CATEGORIES[$("txType").value]) {
+      const opt = el("option", "", c); opt.value = c; sel.appendChild(opt);
+    }
+  }
+  function renderTx() {
+    const now = getReferenceNow();
+    const monthPrefix = NMCore.dateKey(now).slice(0, 7);
+    let monthIn = 0, monthOut = 0;
+    const byCat = {};
+    for (const t of data.transactions) {
+      if (!t.date.startsWith(monthPrefix)) continue;
+      if (t.type === "in") monthIn += t.amount;
+      else { monthOut += t.amount; byCat[t.category] = (byCat[t.category] || 0) + t.amount; }
+    }
+    $("monthIn").textContent = yen(monthIn);
+    $("monthOut").textContent = yen(monthOut);
+    const bars = $("catBars"); bars.replaceChildren();
+    const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+    if (cats.length) {
+      bars.appendChild(el("div", "sub", "🍰 今月の支出カテゴリ内訳"));
+      const max = cats[0][1];
+      for (const [cat, amt] of cats) {
+        const row = el("div", "bar-row");
+        row.appendChild(el("span", "", cat));
+        const bar = el("div", "bar"); const fill = el("div", "bar-fill");
+        fill.style.width = Math.round(amt / max * 100) + "%"; bar.appendChild(fill);
+        row.appendChild(bar);
+        row.appendChild(el("span", "", yen(amt)));
+        bars.appendChild(row);
+      }
+    }
+    const list = $("txList"); list.replaceChildren();
+    const sorted = [...data.transactions].sort((a, b) => b.date.localeCompare(a.date));
+    if (!sorted.length) { list.appendChild(el("div", "empty", "まだ記録がないよ📝 最初の1件を記録してみよう！！✨")); return; }
+    for (const t of sorted.slice(0, 50)) {
+      const row = el("div", "item");
+      const grow = el("div", "grow");
+      grow.appendChild(el("div", "title", t.category + (t.memo ? "　" + t.memo : "")));
+      grow.appendChild(el("div", "meta", t.date));
+      row.appendChild(grow);
+      row.appendChild(el("span", "amt " + t.type, (t.type === "in" ? "＋" : "－") + yen(t.amount)));
+      const del = el("button", "btn danger small", "🗑️"); del.type = "button"; del.setAttribute("aria-label", "この記録を削除");
+      del.addEventListener("click", () => deleteTransaction(t.id));
+      row.appendChild(del);
+      list.appendChild(row);
+    }
+    if (sorted.length > 50) list.appendChild(el("div", "empty", `ほか ${sorted.length - 50} 件（新しい50件を表示中）`));
+  }
+
+  /* --- 未来の収入イベント（目標予測・シミュレーション共通） --- */
+  function futureEvents(horizonMs) {
+    const now = getReferenceNow();
+    const events = [];
+    for (const kind of ["monthly","weekly"]) {
+      for (const t of NMCore.occurrencesBetween(anchorMs(kind), periodOf(kind), kind === "monthly", now.getTime(), horizonMs)) {
+        if (amountOf(kind) > 0) events.push({ t, amount: amountOf(kind) });
+      }
+    }
+    const todayKey = NMCore.dateKey(now);
+    for (const plan of data.plans) {
+      if (plan.status !== "pending" || plan.date <= todayKey) continue;
+      const d = NMCore.parseDateKey(plan.date); d.setHours(12,0,0,0);
+      if (d.getTime() <= horizonMs) events.push({ t: d.getTime(), amount: plan.amount });
+    }
+    return events.sort((a, b) => a.t - b.t);
+  }
+
+  /* --- 3. 欲しいもの目標 --- */
+  function renderGoals() {
+    const list = $("goalList"); list.replaceChildren();
+    if (!data.goals.length) { list.appendChild(el("div", "empty", "まだ目標がないよ🎯 欲しいガジェットを登録してみよう！！📱✨")); return; }
+    const balance = Math.max(0, Math.floor(Number(state.balance) || 0));
+    const horizon = NMCore.addMonthsD(getReferenceNow(), 60).getTime();
+    const events = futureEvents(horizon);
+    let dirty = false;
+    for (const goal of data.goals) {
+      const achieved = balance >= goal.price;
+      if (achieved && !goal.celebrated) { goal.celebrated = true; dirty = true; confetti(); showToast(`🎉🎯 「${goal.name}」買えるようになったよ！！！`); }
+      if (!achieved && goal.celebrated) { goal.celebrated = false; dirty = true; }
+      const row = el("div", "item");
+      const grow = el("div", "grow");
+      grow.appendChild(el("div", "title", `${goal.emoji || "🎯"} ${goal.name}　${yen(goal.price)}`));
+      const prog = el("div", "goal-progress"); const fill = el("div");
+      fill.style.width = Math.min(100, Math.round(balance / goal.price * 100)) + "%";
+      prog.appendChild(fill); grow.appendChild(prog);
+      let note;
+      if (achieved) note = "🎉 もう買えるよ！！！やったねTK！！🔥";
+      else {
+        const f = NMCore.forecast(balance, goal.price, events);
+        note = f
+          ? `あと ${yen(goal.price - balance)}！💪 あと${f.count}回の受取で、${new Date(f.dateMs).toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"})} ごろ買える予測だよ📅✨`
+          : `あと ${yen(goal.price - balance)}！💪 今の設定だと5年以内には届かない予測だよ😢 お小遣い設定を見直してみてね⚙️`;
+      }
+      grow.appendChild(el("div", "meta", note));
+      row.appendChild(grow);
+      if (achieved) {
+        const buy = el("button", "btn green small", "🛍️ 買った！"); buy.type = "button";
+        buy.addEventListener("click", () => {
+          if (addTransaction("out", goal.price, "✨ その他支出", goal.name, NMCore.dateKey(getReferenceNow()))) {
+            data.goals = data.goals.filter(g => g.id !== goal.id);
+            saveData(); confetti(); renderAll();
+            showToast("🛍️🎉 ゲットおめでとう！！！支出にも記録したよ🧾✨");
+          }
+        });
+        row.appendChild(buy);
+      }
+      const del = el("button", "btn danger small", "🗑️"); del.type = "button"; del.setAttribute("aria-label", "この目標を削除");
+      del.addEventListener("click", () => { if (confirm(`目標「${goal.name}」を消す？？🗑️`)) { data.goals = data.goals.filter(g => g.id !== goal.id); saveData(); renderAll(); } });
+      row.appendChild(del);
+      list.appendChild(row);
+    }
+    if (dirty) saveData();
+  }
+
+  /* --- 4. 未来シミュレーション --- */
+  function renderSim() {
+    const now = getReferenceNow();
+    const balance = Math.max(0, Math.floor(Number(state.balance) || 0));
+    const horizon = NMCore.addMonthsD(now, 12).getTime();
+    const events = futureEvents(horizon);
+    const points = [balance];
+    for (let i = 1; i <= 12; i++) {
+      const end = NMCore.addMonthsD(now, i).getTime();
+      points.push(balance + events.filter(e => e.t <= end).reduce((s, e) => s + e.amount, 0));
+    }
+    const slider = $("spendSlider");
+    slider.max = String(balance);
+    slider.step = balance >= 1000 ? "100" : "10";
+    if (Number(slider.value) > balance) slider.value = String(balance);
+    const spend = Math.min(balance, Math.floor(Number(slider.value) || 0));
+    $("spendLabel").textContent = yen(spend);
+    $("simNormal").textContent = `🧺 使わなかったら：3か月後 ${yen(points[3])}／1年後 ${yen(points[12])} 💰✨`;
+    $("simSpent").textContent = spend > 0
+      ? `🎚️ 今 ${yen(spend)} 使ったら：3か月後 ${yen(points[3] - spend)}／1年後 ${yen(points[12] - spend)} 💸`
+      : "🎚️ スライダーを動かすと、使った場合と比較できるよ👀✨";
+    const canvas = $("simCanvas");
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    const light = document.body.classList.contains("light-mode");
+    const padL = 58, padR = 14, padT = 16, padB = 30;
+    const maxY = Math.max(1000, Math.ceil(Math.max(...points) / 1000) * 1000);
+    const x = i => padL + (w - padL - padR) * i / 12;
+    const y = v => padT + (h - padT - padB) * (1 - v / maxY);
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.strokeStyle = light ? "#d5deec" : "#2d3a58";
+    ctx.fillStyle = light ? "#596780" : "#aab6d1";
+    for (let g = 0; g <= 4; g++) {
+      const v = maxY * g / 4, yy = y(v);
+      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+      ctx.textAlign = "right"; ctx.fillText("¥" + v.toLocaleString("ja-JP"), padL - 6, yy + 4);
+    }
+    ctx.textAlign = "center";
+    for (const i of [0,3,6,9,12]) ctx.fillText(i === 0 ? "今" : `+${i}か月`, x(i), h - 10);
+    const drawLine = (vals, color, fillArea) => {
+      ctx.beginPath();
+      vals.forEach((v, i) => i === 0 ? ctx.moveTo(x(i), y(v)) : ctx.lineTo(x(i), y(v)));
+      if (fillArea) {
+        ctx.save();
+        ctx.lineTo(x(12), y(0)); ctx.lineTo(x(0), y(0)); ctx.closePath();
+        ctx.fillStyle = light ? "rgba(49,95,214,.12)" : "rgba(121,167,255,.16)"; ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        vals.forEach((v, i) => i === 0 ? ctx.moveTo(x(i), y(v)) : ctx.lineTo(x(i), y(v)));
+      }
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = color;
+      vals.forEach((v, i) => { ctx.beginPath(); ctx.arc(x(i), y(v), 3, 0, Math.PI * 2); ctx.fill(); });
+    };
+    drawLine(points, light ? "#315fd6" : "#79a7ff", true);
+    if (spend > 0) drawLine(points.map(v => v - spend), light ? "#c62828" : "#ff9d9d", false);
+  }
+
+  /* --- 5. 1日あたり予算 --- */
+  function updateBudget(now) {
+    const balance = Math.max(0, Math.floor(Number(state.balance) || 0));
+    const nextMonthly = getNextDate(state.monthlyNext, state.monthlyPeriod, true, now);
+    const nextWeekly = getNextDate(state.weeklyNext, state.weeklyPeriod, false, now);
+    const next = nextMonthly < nextWeekly ? nextMonthly : nextWeekly;
+    const { days, perDay } = NMCore.dailyBudget(balance, next.getTime(), now.getTime());
+    const node = $("budgetPerDay");
+    node.textContent = yen(perDay) + " / 日";
+    node.className = "big-num" + (perDay < 100 ? " warn-red" : perDay < 300 ? " warn-gold" : "");
+    $("budgetNote").textContent = `次のお小遣い（${next.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"})}）まであと${days}日⏳ 所持金 ${yen(balance)} ÷ ${days}日だよ🧮` +
+      (perDay < 100 ? " ⚠️ かなり少なめ！大事に使おう💦" : perDay < 300 ? " 👀 ちょっと少なめ、計画的にね✨" : " 😎 いいペース！✨");
+    const todayKey = NMCore.dateKey(now);
+    const spent = data.transactions.filter(t => t.type === "out" && t.date === todayKey).reduce((s, t) => s + t.amount, 0);
+    $("todaySpent").textContent = yen(spent);
+  }
+
+  /* --- 6. カレンダー＋臨時収入予定 --- */
+  const calCursor = (() => { const n = getReferenceNow(); return { y: n.getFullYear(), m: n.getMonth() }; })();
+  function renderCalendar() {
+    const { y, m } = calCursor;
+    $("calTitle").textContent = `${y}年${m + 1}月 📅`;
+    const first = new Date(y, m, 1);
+    const start = NMCore.addDaysD(first, -first.getDay());
+    const end = NMCore.addDaysD(start, 42);
+    const marks = {};
+    const addMark = (ms, emoji) => { const k = NMCore.dateKey(new Date(ms)); (marks[k] = marks[k] || []).push(emoji); };
+    for (const t of NMCore.occurrencesBetween(anchorMs("monthly"), periodOf("monthly"), true, start.getTime() - 1, end.getTime() - 1)) addMark(t, "💰");
+    for (const t of NMCore.occurrencesBetween(anchorMs("weekly"), periodOf("weekly"), false, start.getTime() - 1, end.getTime() - 1)) addMark(t, "🪙");
+    for (const plan of data.plans) if (plan.status === "pending") (marks[plan.date] = marks[plan.date] || []).push("🎁");
+    const grid = $("calGrid"); grid.replaceChildren();
+    for (const dow of ["日","月","火","水","木","金","土"]) grid.appendChild(el("div", "cal-dow", dow));
+    const todayKey = NMCore.dateKey(getReferenceNow());
+    for (let i = 0; i < 42; i++) {
+      const d = NMCore.addDaysD(start, i);
+      const cell = el("div", "cal-cell" + (d.getMonth() !== m ? " other" : "") + (NMCore.dateKey(d) === todayKey ? " today" : ""));
+      cell.appendChild(el("div", "", String(d.getDate())));
+      const mk = marks[NMCore.dateKey(d)];
+      if (mk) cell.appendChild(el("div", "cal-marks", [...new Set(mk)].join("")));
+      grid.appendChild(cell);
+    }
+  }
+  function renderPlans() {
+    const list = $("planList"); list.replaceChildren();
+    if (!data.plans.length) { list.appendChild(el("div", "empty", "まだ予定がないよ🧧 お年玉の予定を入れてみよう！！✨")); return; }
+    const sorted = [...data.plans].sort((a, b) => a.date.localeCompare(b.date));
+    for (const plan of sorted) {
+      const row = el("div", "item");
+      const grow = el("div", "grow");
+      grow.appendChild(el("div", "title", `🎁 ${plan.name}　${yen(plan.amount)}`));
+      grow.appendChild(el("div", "meta", plan.date + "　" + (plan.status === "received" ? "✅ 受け取り済み" : plan.status === "skipped" ? "😢 もらえなかった" : "⏳ 予定")));
+      row.appendChild(grow);
+      const del = el("button", "btn danger small", "🗑️"); del.type = "button"; del.setAttribute("aria-label", "この予定を削除");
+      del.addEventListener("click", () => { if (confirm(`予定「${plan.name}」を消す？？🗑️（所持金は変わらないよ）`)) { data.plans = data.plans.filter(p => p.id !== plan.id); saveData(); renderAll(); } });
+      row.appendChild(del);
+      list.appendChild(row);
+    }
+  }
+
+  /* --- 8. 貯金ゲーム --- */
+  function renderGame() {
+    const balance = Math.max(0, Math.floor(Number(state.balance) || 0));
+    const idx = RANKS.findIndex(([min]) => balance >= min);
+    $("rankTitle").textContent = RANKS[idx][1];
+    $("rankNote").textContent = idx === 0
+      ? `所持金 ${yen(balance)} 👑 最高ランク到達中！！すごいTK！！🔥`
+      : `所持金 ${yen(balance)} 💰 次のランク「${RANKS[idx-1][1]}」まであと ${yen(RANKS[idx-1][0] - balance)}！💪✨`;
+    const todayKey = NMCore.dateKey(getReferenceNow());
+    const streak = NMCore.streakOf(data.noSpendDays, todayKey);
+    $("streakText").textContent = `🔥 使わなかった連続：${streak}日`;
+    const spentToday = data.transactions.some(t => t.type === "out" && t.date === todayKey);
+    const btn = $("noSpendBtn");
+    if (data.noSpendDays.includes(todayKey)) { btn.disabled = true; btn.textContent = "✅ 今日は記録済み！えらい！！🔥"; }
+    else if (spentToday) { btn.disabled = true; btn.textContent = "🛍️ 今日はもう使った日だよ（明日がんばろう💪）"; }
+    else { btn.disabled = false; btn.textContent = "🙌 今日は使わなかった！"; }
+  }
+
+  /* --- 7. バックアップ＋通知 --- */
+  function exportBackup() {
+    const backup = NMCore.makeBackup(state, data, new Date().toISOString());
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `next-money-backup-${NMCore.dateKey(new Date()).replaceAll("-", "")}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    showToast("💾 バックアップを保存したよ！大事に保管してね🛡️✨");
+  }
+  function sanitizeSettings(raw) {
+    const base = defaults();
+    const s = { ...base };
+    if (!raw || typeof raw !== "object") return s;
+    for (const k of Object.keys(base)) if (raw[k] !== undefined) s[k] = raw[k];
+    s.monthlyPeriod = [1,2,3,6,12].includes(Number(s.monthlyPeriod)) ? Number(s.monthlyPeriod) : 1;
+    s.weeklyPeriod = [1,2,3,4].includes(Number(s.weeklyPeriod)) ? Number(s.weeklyPeriod) : 1;
+    for (const k of ["monthlyAmount","weeklyAmount","balance"]) s[k] = Math.max(0, Math.floor(Number(s[k]) || 0));
+    if (typeof s.monthlyNext !== "string" || !s.monthlyNext) s.monthlyNext = base.monthlyNext;
+    if (typeof s.weeklyNext !== "string" || !s.weeklyNext) s.weeklyNext = base.weeklyNext;
+    s.mode = s.mode === "mobile" ? "mobile" : "pc";
+    s.theme = s.theme === "light" ? "light" : "dark";
+    s.clockMode = s.clockMode === "manual" ? "manual" : "auto";
+    return s;
+  }
+  async function importBackup(file) {
+    let parsed;
+    try { parsed = JSON.parse(await file.text()); }
+    catch { alert("😢 ファイルが壊れているみたい…今のデータはそのまま守ったよ🛡️"); return; }
+    if (!NMCore.validateBackup(parsed)) { alert("😢 これはNEXT MONEYのバックアップじゃないみたい…今のデータはそのまま守ったよ🛡️"); return; }
+    if (!confirm("⚠️ 今の設定とデータを、バックアップの内容で上書きするよ？？")) return;
+    state = sanitizeSettings(parsed.settings);
+    data = sanitizeData(parsed.data);
+    for (const kind of ["monthly","weekly"]) if (data.processed[kind] === null) resetBaseline(kind);
+    saveState(false); saveData();
+    closeSettings(); render(); renderAll();
+    showToast("💾🎉 バックアップを読み込んだよ！！✨");
+  }
+  function notifyStatusText() {
+    if (!("Notification" in window)) return "このブラウザは通知に対応していないよ😢";
+    return { granted: "✅ 通知オン！お小遣いの日に知らせるよ🔔💰", denied: "🚫 通知がブロック中だよ。ブラウザの設定から許可してね🙏", default: "まだ許可されていないよ。ボタンで許可してね🔔" }[Notification.permission];
+  }
+  function checkNotify(now) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const todayKey = NMCore.dateKey(now);
+    const start = new Date(now); start.setHours(0,0,0,0);
+    const end = NMCore.addDaysD(start, 1);
+    const due = [];
+    for (const kind of ["monthly","weekly"]) {
+      if (NMCore.occurrencesBetween(anchorMs(kind), periodOf(kind), kind === "monthly", start.getTime() - 1, end.getTime() - 1).length) {
+        due.push([todayKey + "-" + kind, kind === "monthly" ? "📅 月のお小遣いの日だよ！！" : "🗓️ 週のお小遣いの日だよ！！"]);
+      }
+    }
+    for (const plan of data.plans) {
+      if (plan.status === "pending" && plan.date === todayKey) due.push([todayKey + "-plan-" + plan.id, `🎁 「${plan.name}」の予定日だよ！！`]);
+    }
+    let dirty = false;
+    for (const [key, msg] of due) {
+      if (data.notified[key]) continue;
+      data.notified[key] = true; dirty = true;
+      try { new Notification("💰 NEXT MONEY", { body: msg + " 受け取ったらアプリで確認してね🎉" }); } catch {}
+    }
+    if (dirty) {
+      for (const k of Object.keys(data.notified)) if (k.slice(0, 10) < todayKey) delete data.notified[k];
+      saveData();
+    }
+  }
+
+  /* --- イベント配線・初期化 --- */
+  function renderAll() {
+    renderTx(); renderGoals(); renderSim(); renderCalendar(); renderPlans(); renderGame();
+    updateBudget(getReferenceNow()); refreshPending(true);
+  }
+  window.__nmRenderAll = renderAll;
+  window.__nmResetBaseline = resetBaseline;
+  let lastDayKey = NMCore.dateKey(getReferenceNow());
+  let lastThemeMode = state.theme + "/" + state.mode;
+  window.__nmTick = now => {
+    updateBudget(now);
+    refreshPending(false);
+    checkNotify(now);
+    const dayKey = NMCore.dateKey(now);
+    if (dayKey !== lastDayKey) { lastDayKey = dayKey; renderAll(); }
+    const tm = state.theme + "/" + state.mode;
+    if (tm !== lastThemeMode) { lastThemeMode = tm; renderSim(); }
+  };
+  $("txType").addEventListener("change", fillCategories);
+  $("txAddBtn").addEventListener("click", () => {
+    const amount = Math.floor(Number($("txAmount").value));
+    const date = $("txDate").value || NMCore.dateKey(getReferenceNow());
+    if (!Number.isFinite(amount) || amount <= 0) { alert("金額を入れてね💸🙏"); return; }
+    if (!NMCore.parseDateKey(date)) { alert("日付を確認してね📅🙏"); return; }
+    if (addTransaction($("txType").value, amount, $("txCategory").value, $("txMemo").value.trim(), date)) {
+      $("txAmount").value = ""; $("txMemo").value = "";
+      showToast("📝✨ 記録したよ！！所持金も更新済み💰");
+    }
+  });
+  $("goalAddBtn").addEventListener("click", () => {
+    const name = $("goalName").value.trim();
+    const price = Math.floor(Number($("goalPrice").value));
+    if (!name) { alert("欲しいものの名前を入れてね🎯🙏"); return; }
+    if (!Number.isFinite(price) || price <= 0) { alert("値段を入れてね💸🙏"); return; }
+    data.goals.push({ id: uid(), name, emoji: $("goalEmoji").value.trim() || "🎯", price, celebrated: false });
+    saveData(); renderAll();
+    $("goalName").value = ""; $("goalEmoji").value = ""; $("goalPrice").value = "";
+    showToast("🎯✨ 目標を追加したよ！！貯めようTK！！🔥");
+  });
+  $("planAddBtn").addEventListener("click", () => {
+    const name = $("planName").value.trim();
+    const amount = Math.floor(Number($("planAmount").value));
+    const date = $("planDate").value;
+    if (!name) { alert("予定の名前を入れてね🎁🙏"); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { alert("金額を入れてね💸🙏"); return; }
+    if (!NMCore.parseDateKey(date)) { alert("予定日を入れてね📅🙏"); return; }
+    data.plans.push({ id: uid(), name, amount, date, status: "pending" });
+    saveData(); renderAll();
+    $("planName").value = ""; $("planAmount").value = ""; $("planDate").value = "";
+    showToast("🎁✨ 臨時収入予定を追加したよ！！");
+  });
+  $("noSpendBtn").addEventListener("click", () => {
+    const todayKey = NMCore.dateKey(getReferenceNow());
+    if (!data.noSpendDays.includes(todayKey)) data.noSpendDays.push(todayKey);
+    saveData(); renderGame();
+    confetti();
+    showToast(`🔥🙌 えらい！！連続${NMCore.streakOf(data.noSpendDays, todayKey)}日達成！！✨`);
+  });
+  $("spendSlider").addEventListener("input", renderSim);
+  $("calPrev").addEventListener("click", () => { calCursor.m--; if (calCursor.m < 0) { calCursor.m = 11; calCursor.y--; } renderCalendar(); });
+  $("calNext").addEventListener("click", () => { calCursor.m++; if (calCursor.m > 11) { calCursor.m = 0; calCursor.y++; } renderCalendar(); });
+  $("calToday").addEventListener("click", () => { const n = getReferenceNow(); calCursor.y = n.getFullYear(); calCursor.m = n.getMonth(); renderCalendar(); });
+  $("exportBtn").addEventListener("click", exportBackup);
+  $("importFile").addEventListener("change", e => { if (e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ""; });
+  $("notifyBtn").addEventListener("click", async () => {
+    if (!("Notification" in window)) { alert("このブラウザは通知に対応していないよ😢"); return; }
+    try { await Notification.requestPermission(); } catch {}
+    $("notifyStatus").textContent = notifyStatusText();
+    checkNotify(getReferenceNow());
+  });
+  window.addEventListener("resize", renderSim);
+  fillCategories();
+  $("txDate").value = NMCore.dateKey(getReferenceNow());
+  $("notifyStatus").textContent = notifyStatusText();
+  renderAll();
+
   render();
   saveState(false);
   setInterval(render, 1000);
