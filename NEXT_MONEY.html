@@ -67,6 +67,15 @@ input:focus,select:focus{outline:2px solid #79a7ff88;border-color:var(--blue)}
 .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#e5fff5;color:#10271f;padding:11px 16px;border-radius:12px;font-weight:800;transition:.2s;z-index:8;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast{max-width:min(92vw,560px);text-align:center;line-height:1.5}
+.toast.warn{background:#ffe1e1;color:#5a1020}
+.confirm-backdrop{z-index:30}
+.confirm-modal{width:min(440px,100%)}
+.confirm-modal h2{margin:0 0 12px;font-size:1.25rem}
+.confirm-message{margin:0 0 20px;line-height:1.7;overflow-wrap:anywhere}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.confirm-btn{min-height:56px;font-size:1.05rem;border-radius:14px}
+body.mobile-mode .confirm-btn{min-height:60px}
 body.mobile-mode .app{max-width:520px;padding:18px 14px 34px}
 body.mobile-mode header{align-items:flex-start}
 body.mobile-mode .cards{grid-template-columns:1fr}
@@ -370,6 +379,16 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     <div class="modal-actions"><button class="btn" id="cancelSettings" type="button">キャンセル</button><button class="btn primary" id="saveSettings" type="button">💾 保存する</button></div>
   </div>
 </div>
+<div class="modal-backdrop confirm-backdrop" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+  <div class="modal confirm-modal">
+    <h2 id="confirmTitle">確認</h2>
+    <p class="confirm-message" id="confirmMessage"></p>
+    <div class="confirm-actions">
+      <button class="btn confirm-btn" id="confirmCancel" type="button">やめる</button>
+      <button class="btn danger confirm-btn" id="confirmOk" type="button">消す</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status">保存しました！ 💾</div>
 <script>
 (() => {
@@ -564,6 +583,8 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
       }));
       $("saveStatus").textContent = "保存済み · " + new Date().toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
       if(showToast) {
+        $("toast").textContent = "保存しました！ 💾";
+        $("toast").classList.remove("warn");
         $("toast").classList.add("show");
         setTimeout(() => $("toast").classList.remove("show"), 1800);
       }
@@ -639,11 +660,11 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     const manualDate = new Date(cy,cm-1,cd,ch,cmin,cs,0);
     const clockPartsValid = cy >= 1970 && cy <= 9999 && cm >= 1 && cm <= 12 && cd >= 1 && ch >= 0 && ch <= 23 && cmin >= 0 && cmin <= 59 && cs >= 0 && cs <= 59 && manualDate.getFullYear() === cy && manualDate.getMonth() === cm-1 && manualDate.getDate() === cd && manualDate.getHours() === ch && manualDate.getMinutes() === cmin && manualDate.getSeconds() === cs;
     if (clockMode === "manual" && (!clockPartsValid || manualDate.getDay() !== Number($("clockWeekdayInput").value))) {
-      alert("現在日時が正しくありません。年月日・曜日・時分秒を確認してください。");
+      showToast("⚠️ 現在日時が正しくありません。年月日・曜日・時分秒を確認してください。", true);
       return;
     }
     if (!mNext || !wNext || !Number.isFinite(mAmount) || mAmount < 0 || !Number.isFinite(wAmount) || wAmount < 0 || !Number.isFinite(balance) || balance < 0) {
-      alert("日時を入力し、金額は0以上の数字で入力してください。");
+      showToast("⚠️ 日時を入力し、金額は0以上の数字で入力してください。", true);
       return;
     }
     const oldMonthlyPeriod = state.monthlyPeriod, oldWeeklyPeriod = state.weeklyPeriod;
@@ -781,10 +802,38 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     if (text !== undefined) node.textContent = text;
     return node;
   }
-  function showToast(msg) {
-    const t = $("toast"); t.textContent = msg; t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2200);
+  let toastTimer = null;
+  function showToast(msg, warn) {
+    const t = $("toast"); t.textContent = msg;
+    t.classList.toggle("warn", !!warn);
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), warn ? 3600 : 2200);
   }
+  // ブラウザ標準ダイアログの代わりに画面内で確認する（環境によって表示されないため）
+  let confirmResolve = null;
+  function askConfirm(title, message, okLabel) {
+    return new Promise(resolve => {
+      if (confirmResolve) confirmResolve(false);
+      confirmResolve = resolve;
+      $("confirmTitle").textContent = title;
+      $("confirmMessage").textContent = message;
+      $("confirmOk").textContent = okLabel || "消す";
+      $("confirmCancel").textContent = "やめる";
+      $("confirmModal").classList.add("open");
+      $("confirmCancel").focus();
+    });
+  }
+  function closeConfirm(result) {
+    if (!confirmResolve) return;
+    const resolve = confirmResolve; confirmResolve = null;
+    $("confirmModal").classList.remove("open");
+    resolve(result);
+  }
+  $("confirmOk").addEventListener("click", () => closeConfirm(true));
+  $("confirmCancel").addEventListener("click", () => closeConfirm(false));
+  $("confirmModal").addEventListener("click", e => { if (e.target === $("confirmModal")) closeConfirm(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeConfirm(false); });
   function defaultData() {
     return { version: 1, transactions: [], goals: [], plans: [], noSpendDays: [],
       processed: { monthly: null, weekly: null }, snoozed: {}, notified: {} };
@@ -917,7 +966,7 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   function addTransaction(type, amount, category, memo, date) {
     const next = NMCore.applyTx(Math.max(0, Math.floor(Number(state.balance) || 0)), type, amount);
     if (next === null) {
-      alert(type === "out" ? "💸 所持金より多くは使えないよ！金額を確認してね🙏" : "金額を確認してね🙏");
+      showToast(type === "out" ? "💸 所持金より多くは使えないよ！金額を確認してね🙏" : "⚠️ 金額を確認してね🙏", true);
       return false;
     }
     state.balance = next;
@@ -928,13 +977,19 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     saveState(false); saveData(); render(); renderAll();
     return true;
   }
-  function deleteTransaction(id) {
+  async function deleteTransaction(id) {
     const tx = data.transactions.find(t => t.id === id);
     if (!tx) return;
     const balance = Math.max(0, Math.floor(Number(state.balance) || 0));
-    const next = tx.type === "in" ? balance - tx.amount : balance + tx.amount;
-    if (next < 0) { alert("🛡️ この収入を消すと所持金がマイナスになっちゃう！先に設定で所持金を直してね🙏"); return; }
-    if (!confirm("この記録を消して、所持金も元に戻す？？🗑️")) return;
+    if (tx.type === "in" && balance - tx.amount < 0) { showToast("🛡️ この収入を消すと所持金がマイナスになっちゃう！先に設定で所持金を直してね🙏", true); return; }
+    const label = tx.category + (tx.memo ? "　" + tx.memo : "") + "　" + (tx.type === "in" ? "＋" : "－") + yen(tx.amount);
+    if (!await askConfirm("🗑️ 記録を消す？？", `「${label}」の記録を消して、所持金も元に戻すよ？？`, "🗑️ 消す")) return;
+    const still = data.transactions.find(t => t.id === id);
+    if (!still) return;
+    const next = still.type === "in"
+      ? Math.max(0, Math.floor(Number(state.balance) || 0)) - still.amount
+      : Math.max(0, Math.floor(Number(state.balance) || 0)) + still.amount;
+    if (next < 0) { showToast("🛡️ この収入を消すと所持金がマイナスになっちゃう！先に設定で所持金を直してね🙏", true); return; }
     state.balance = next;
     data.transactions = data.transactions.filter(t => t.id !== id);
     saveState(false); saveData(); render(); renderAll();
@@ -1050,7 +1105,11 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
         row.appendChild(buy);
       }
       const del = el("button", "btn danger small", "🗑️"); del.type = "button"; del.setAttribute("aria-label", "この目標を削除");
-      del.addEventListener("click", () => { if (confirm(`目標「${goal.name}」を消す？？🗑️`)) { data.goals = data.goals.filter(g => g.id !== goal.id); saveData(); renderAll(); } });
+      del.addEventListener("click", async () => {
+        if (!await askConfirm("🗑️ 目標を消す？？", `目標「${goal.emoji || "🎯"} ${goal.name}　${yen(goal.price)}」を消すよ？？`, "🗑️ 消す")) return;
+        data.goals = data.goals.filter(g => g.id !== goal.id); saveData(); renderAll();
+        showToast("🗑️ 目標を消したよ✨");
+      });
       row.appendChild(del);
       list.appendChild(row);
     }
@@ -1086,7 +1145,7 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     const ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
     const light = document.body.classList.contains("light-mode");
-    const padL = 58, padR = 14, padT = 16, padB = 30;
+    const padL = 58, padR = 30, padT = 16, padB = 30;
     const maxY = Math.max(1000, Math.ceil(Math.max(...points) / 1000) * 1000);
     const x = i => padL + (w - padL - padR) * i / 12;
     const y = v => padT + (h - padT - padB) * (1 - v / maxY);
@@ -1099,7 +1158,12 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
       ctx.textAlign = "right"; ctx.fillText("¥" + v.toLocaleString("ja-JP"), padL - 6, yy + 4);
     }
     ctx.textAlign = "center";
-    for (const i of [0,3,6,9,12]) ctx.fillText(i === 0 ? "今" : `+${i}か月`, x(i), h - 10);
+    for (const i of [0,3,6,9,12]) {
+      const label = i === 0 ? "今" : `+${i}か月`;
+      const half = ctx.measureText(label).width / 2;
+      const lx = Math.min(Math.max(x(i), half + 2), w - half - 2);
+      ctx.fillText(label, lx, h - 10);
+    }
     const drawLine = (vals, color, fillArea) => {
       ctx.beginPath();
       vals.forEach((v, i) => i === 0 ? ctx.moveTo(x(i), y(v)) : ctx.lineTo(x(i), y(v)));
@@ -1172,7 +1236,11 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
       grow.appendChild(el("div", "meta", plan.date + "　" + (plan.status === "received" ? "✅ 受け取り済み" : plan.status === "skipped" ? "😢 もらえなかった" : "⏳ 予定")));
       row.appendChild(grow);
       const del = el("button", "btn danger small", "🗑️"); del.type = "button"; del.setAttribute("aria-label", "この予定を削除");
-      del.addEventListener("click", () => { if (confirm(`予定「${plan.name}」を消す？？🗑️（所持金は変わらないよ）`)) { data.plans = data.plans.filter(p => p.id !== plan.id); saveData(); renderAll(); } });
+      del.addEventListener("click", async () => {
+        if (!await askConfirm("🗑️ 予定を消す？？", `予定「🎁 ${plan.name}　${yen(plan.amount)}」を消すよ？？（所持金は変わらないよ）`, "🗑️ 消す")) return;
+        data.plans = data.plans.filter(p => p.id !== plan.id); saveData(); renderAll();
+        showToast("🗑️ 予定を消したよ✨");
+      });
       row.appendChild(del);
       list.appendChild(row);
     }
@@ -1225,9 +1293,9 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   async function importBackup(file) {
     let parsed;
     try { parsed = JSON.parse(await file.text()); }
-    catch { alert("😢 ファイルが壊れているみたい…今のデータはそのまま守ったよ🛡️"); return; }
-    if (!NMCore.validateBackup(parsed)) { alert("😢 これはNEXT MONEYのバックアップじゃないみたい…今のデータはそのまま守ったよ🛡️"); return; }
-    if (!confirm("⚠️ 今の設定とデータを、バックアップの内容で上書きするよ？？")) return;
+    catch { showToast("😢 ファイルが壊れているみたい…今のデータはそのまま守ったよ🛡️", true); return; }
+    if (!NMCore.validateBackup(parsed)) { showToast("😢 これはNEXT MONEYのバックアップじゃないみたい…今のデータはそのまま守ったよ🛡️", true); return; }
+    if (!await askConfirm("⚠️ バックアップを読み込む？？", "今の設定とデータを、バックアップの内容で上書きするよ？？今のデータは消えちゃうよ🛡️", "上書きする")) return;
     state = sanitizeSettings(parsed.settings);
     data = sanitizeData(parsed.data);
     for (const kind of ["monthly","weekly"]) if (data.processed[kind] === null) resetBaseline(kind);
@@ -1287,8 +1355,8 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   $("txAddBtn").addEventListener("click", () => {
     const amount = Math.floor(Number($("txAmount").value));
     const date = $("txDate").value || NMCore.dateKey(getReferenceNow());
-    if (!Number.isFinite(amount) || amount <= 0) { alert("金額を入れてね💸🙏"); return; }
-    if (!NMCore.parseDateKey(date)) { alert("日付を確認してね📅🙏"); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { showToast("⚠️ 金額を入れてね💸🙏", true); return; }
+    if (!NMCore.parseDateKey(date)) { showToast("⚠️ 日付を確認してね📅🙏", true); return; }
     if (addTransaction($("txType").value, amount, $("txCategory").value, $("txMemo").value.trim(), date)) {
       $("txAmount").value = ""; $("txMemo").value = "";
       showToast("📝✨ 記録したよ！！所持金も更新済み💰");
@@ -1297,8 +1365,8 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   $("goalAddBtn").addEventListener("click", () => {
     const name = $("goalName").value.trim();
     const price = Math.floor(Number($("goalPrice").value));
-    if (!name) { alert("欲しいものの名前を入れてね🎯🙏"); return; }
-    if (!Number.isFinite(price) || price <= 0) { alert("値段を入れてね💸🙏"); return; }
+    if (!name) { showToast("⚠️ 欲しいものの名前を入れてね🎯🙏", true); return; }
+    if (!Number.isFinite(price) || price <= 0) { showToast("⚠️ 値段を入れてね💸🙏", true); return; }
     data.goals.push({ id: uid(), name, emoji: $("goalEmoji").value.trim() || "🎯", price, celebrated: false });
     saveData(); renderAll();
     $("goalName").value = ""; $("goalEmoji").value = ""; $("goalPrice").value = "";
@@ -1308,9 +1376,9 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     const name = $("planName").value.trim();
     const amount = Math.floor(Number($("planAmount").value));
     const date = $("planDate").value;
-    if (!name) { alert("予定の名前を入れてね🎁🙏"); return; }
-    if (!Number.isFinite(amount) || amount <= 0) { alert("金額を入れてね💸🙏"); return; }
-    if (!NMCore.parseDateKey(date)) { alert("予定日を入れてね📅🙏"); return; }
+    if (!name) { showToast("⚠️ 予定の名前を入れてね🎁🙏", true); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { showToast("⚠️ 金額を入れてね💸🙏", true); return; }
+    if (!NMCore.parseDateKey(date)) { showToast("⚠️ 予定日を入れてね📅🙏", true); return; }
     data.plans.push({ id: uid(), name, amount, date, status: "pending" });
     saveData(); renderAll();
     $("planName").value = ""; $("planAmount").value = ""; $("planDate").value = "";
@@ -1330,7 +1398,7 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   $("exportBtn").addEventListener("click", exportBackup);
   $("importFile").addEventListener("change", e => { if (e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ""; });
   $("notifyBtn").addEventListener("click", async () => {
-    if (!("Notification" in window)) { alert("このブラウザは通知に対応していないよ😢"); return; }
+    if (!("Notification" in window)) { showToast("😢 このブラウザは通知に対応していないよ", true); return; }
     try { await Notification.requestPermission(); } catch {}
     $("notifyStatus").textContent = notifyStatusText();
     checkNotify(getReferenceNow());
