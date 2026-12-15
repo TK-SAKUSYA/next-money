@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>NEXT MONEY</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--panel2:#1c2741;--text:#f4f7ff;--muted:#aab6d1;--line:#2d3a58;--blue:#79a7ff;--green:#65e0b0;--gold:#ffd166;--shadow:0 18px 45px #0003}
@@ -1413,6 +1416,13 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   saveState(false);
   setInterval(render, 1000);
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
