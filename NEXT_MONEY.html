@@ -208,6 +208,13 @@ h1{font-size:clamp(1.25rem,3vw,1.6rem)}
 .tab-page[hidden]{display:none}
 .banner{margin:0 0 14px;padding:16px 18px;border-radius:18px}
 .banner h2{font-size:1.02rem}
+.banner .item{flex-direction:column;align-items:stretch;gap:12px;padding:0;border:0}
+.banner .grow{width:100%}
+.banner .title{font-size:1.05rem;line-height:1.5;overflow-wrap:break-word}
+.banner .meta{line-height:1.6;overflow-wrap:break-word}
+.banner-actions{width:100%}
+.banner-actions .btn{flex:1 1 140px;min-height:48px;white-space:normal;line-height:1.35}
+.item>.btn,.item>.amt{flex-shrink:0}
 .tab-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:min(560px,calc(100vw - 20px));background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 16px 40px #0006}
 .tab-btn{border:0;background:transparent;color:var(--muted);border-radius:15px;padding:8px 4px 7px;font-weight:800;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center}
 .tab-btn .tab-icon{font-size:1.25rem;line-height:1}
