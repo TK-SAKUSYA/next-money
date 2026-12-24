@@ -166,6 +166,70 @@ body.mobile-mode .form-grid{grid-template-columns:1fr}
 body.mobile-mode .sim-compare{grid-template-columns:1fr}
 body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
 @media(max-width:650px){.section-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.sim-compare{grid-template-columns:1fr}.panel{padding:18px}.cal-cell{min-height:50px;padding:4px;font-size:.78rem}.bar-row{grid-template-columns:minmax(74px,110px) 1fr auto}}
+
+/* UI整理: タブ・折りたたみ・ホーム要約 */
+.app{max-width:980px;padding:20px 18px 112px}
+header{margin-bottom:16px}
+.logo{width:42px;height:42px;border-radius:13px;font-size:21px}
+h1{font-size:clamp(1.25rem,3vw,1.6rem)}
+.tagline{font-size:.8rem}
+.balance{padding:20px 22px;margin-bottom:14px;border-radius:18px}
+.balance-amount{font-size:clamp(2.3rem,7vw,3.2rem);margin-top:2px}
+.balance-note{font-size:.8rem}
+.balance-clock{text-align:right;flex-shrink:0;color:var(--muted)}
+.balance-clock .clock-date{font-size:.82rem;margin-top:0;color:var(--muted)}
+.balance-clock .clock-time{font-size:1.05rem;font-weight:800;color:var(--text)}
+.cards{grid-template-columns:1.35fr 1fr;gap:14px}
+.card{border-radius:18px;padding:20px}
+.card.is-next{order:-1;border-color:var(--accent)}
+.card.is-later{padding:16px 18px;opacity:.92}
+.card.is-later .amount{font-size:1.35rem;margin-top:10px}
+.card.is-later .count-label{margin-top:12px}
+.card.is-later .time-unit{padding:7px 4px}
+.card.is-later .time-unit strong{font-size:.95rem}
+.card.is-later .projection{margin-top:10px;padding-top:10px}
+.card.is-later .projection-note{display:none}
+.next-badge{display:none;background:var(--accent);color:#10172b;font-size:.72rem;font-weight:850;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.card.is-next .next-badge{display:inline-block}
+.countdown{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+.countdown.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+.time-unit{padding:9px 5px;border-radius:11px}
+.amount{margin-top:12px}
+.count-label{margin-top:16px}
+.section-grid{gap:14px;margin-top:14px}
+.panel{border-radius:18px;padding:18px}
+.panel h2{font-size:1.05rem}
+.panel .sub{font-size:.82rem;margin-bottom:10px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.panel-head h2{margin:0}
+.add-toggle{min-height:42px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.form-wrap{margin-top:12px}
+.form-wrap[hidden]{display:none}
+.tab-page[hidden]{display:none}
+.banner{margin:0 0 14px;padding:16px 18px;border-radius:18px}
+.banner h2{font-size:1.02rem}
+.tab-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:min(560px,calc(100vw - 20px));background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 16px 40px #0006}
+.tab-btn{border:0;background:transparent;color:var(--muted);border-radius:15px;padding:8px 4px 7px;font-weight:800;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center}
+.tab-btn .tab-icon{font-size:1.25rem;line-height:1}
+.tab-btn[aria-selected="true"]{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+footer{margin-top:16px}
+body.mobile-mode .app{padding:16px 13px 112px}
+body.mobile-mode .cards{grid-template-columns:1fr}
+body.mobile-mode .balance{flex-wrap:nowrap;padding:18px}
+body.mobile-mode .balance-clock{display:block}
+@media(max-width:650px){
+  .app{padding:16px 13px 112px}
+  header{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}
+  .tagline{display:none}
+  .logo{width:36px;height:36px;font-size:18px}
+  h1{font-size:1.1rem}
+  .header-actions{width:auto;margin-left:auto}
+  .header-actions .btn{padding:7px 9px;font-size:.8rem}
+  .balance{flex-wrap:nowrap;padding:18px}
+  .cards{grid-template-columns:1fr}
+  .panel{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -182,33 +246,35 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   </header>
 
   <section class="balance" aria-live="polite">
-    <div class="current-clock" aria-live="off">
-      <div class="eyebrow">CURRENT DATE & TIME · 現在日時</div>
-      <div class="clock-date" id="currentDate">----</div>
-      <div class="clock-time" id="currentTime">--:--:--</div>
-    </div>
     <div class="balance-details">
-    <div>
-      <div class="eyebrow">CURRENT BALANCE · 現在の所持金</div>
+      <div class="eyebrow">現在の所持金</div>
       <div class="balance-amount" id="currentBalance">¥0</div>
-      <div class="balance-note">収支記録で自動増減💸 設定からも変更できるよ⚙️✨</div>
+      <div class="balance-note">収支記録で自動で増減します</div>
     </div>
+    <div class="balance-clock" aria-live="off">
+      <div class="clock-date" id="currentDate">----</div>
+      <div class="clock-time" id="currentTime">--:--</div>
     </div>
-    <div class="coin" aria-hidden="true">🪙</div>
   </section>
 
+  <section class="banner" id="pendingBanner" hidden aria-live="polite">
+    <h2>🎉 お小遣いの日！受け取った？</h2>
+    <div class="list" id="pendingList"></div>
+  </section>
+
+  <div class="tab-page" id="page-home" role="tabpanel" aria-label="ホーム">
   <main class="cards">
     <section class="card monthly">
       <div class="card-top">
-        <div><div class="kind">MONTHLY · 毎月</div><h2>月のお小遣い</h2></div>
-        <span class="pill" id="monthlyPeriod">1か月ごと</span>
+        <div><div class="kind">毎月</div><h2>月のお小遣い</h2></div>
+        <span><span class="next-badge">次はこれ</span> <span class="pill" id="monthlyPeriod">1か月ごと</span></span>
       </div>
       <div class="amount" id="monthlyAmount">¥3,000</div>
       <div class="count-label">次のお小遣いまで</div>
       <div class="countdown" id="monthlyCountdown"></div>
       <div class="next-date" id="monthlyDate"></div>
       <div class="projection">
-        <div class="projection-title">🧺 1円も使わなかったら（次回受取後）</div>
+        <div class="projection-title">使わなかったら、受取後は</div>
         <div class="projection-money" id="monthlyProjection">¥3,000</div>
         <div class="projection-note" id="monthlyProjectionNote"></div>
       </div>
@@ -216,77 +282,92 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
 
     <section class="card weekly">
       <div class="card-top">
-        <div><div class="kind">WEEKLY · 毎週</div><h2>週のお小遣い</h2></div>
-        <span class="pill" id="weeklyPeriod">1週間ごと</span>
+        <div><div class="kind">毎週</div><h2>週のお小遣い</h2></div>
+        <span><span class="next-badge">次はこれ</span> <span class="pill" id="weeklyPeriod">1週間ごと</span></span>
       </div>
       <div class="amount" id="weeklyAmount">¥500</div>
       <div class="count-label">次のお小遣いまで</div>
       <div class="countdown" id="weeklyCountdown"></div>
       <div class="next-date" id="weeklyDate"></div>
       <div class="projection">
-        <div class="projection-title">🧺 1円も使わなかったら（次回受取後）</div>
+        <div class="projection-title">使わなかったら、受取後は</div>
         <div class="projection-money" id="weeklyProjection">¥500</div>
         <div class="projection-note" id="weeklyProjectionNote"></div>
       </div>
     </section>
   </main>
-  <section class="banner" id="pendingBanner" hidden aria-live="polite">
-    <h2>🎉💰 お小遣いの日が来たよ！！受け取った？？👀✨</h2>
-    <div class="list" id="pendingList"></div>
-  </section>
 
   <div class="section-grid">
     <section class="panel" aria-labelledby="budgetTitle">
-      <h2 id="budgetTitle">🧮💸 1日あたり予算</h2>
-      <p class="sub">次のお小遣いまで、1日に使える目安だよ！！😎✨</p>
+      <h2 id="budgetTitle">🧮 1日あたり予算</h2>
+      <p class="sub">次のお小遣いまで、1日に使える目安</p>
       <div class="big-num" id="budgetPerDay">¥0</div>
       <div class="sub" id="budgetNote"></div>
-      <div class="summary-row"><span>🛍️ 今日使った額：<span id="todaySpent">¥0</span></span></div>
+      <div class="summary-row"><span>今日使った額：<span id="todaySpent">¥0</span></span></div>
     </section>
 
     <section class="panel" aria-labelledby="gameTitle">
-      <h2 id="gameTitle">🐷🔥 貯金ゲーム</h2>
-      <p class="sub">使わなかった日を積み重ねて、貯金ランクを上げよう！！👑✨</p>
+      <h2 id="gameTitle">🐷 貯金ゲーム</h2>
+      <p class="sub">使わなかった日を積み重ねてランクアップ</p>
       <div class="rank-title" id="rankTitle">🌱 はじめの一歩</div>
       <div class="sub" id="rankNote"></div>
       <div class="summary-row"><span id="streakText">🔥 使わなかった連続：0日</span></div>
-      <button class="btn green" id="noSpendBtn" type="button">🙌 今日は使わなかった！</button>
+      <button class="btn green" id="noSpendBtn" type="button">今日は使わなかった！</button>
     </section>
+  </div>
+  </div>
+
+  <div class="tab-page" id="page-record" role="tabpanel" aria-label="記録" hidden>
+  <div class="section-grid" style="margin-top:0">
 
     <section class="panel wide" aria-labelledby="txTitle">
-      <h2 id="txTitle">📝💸 収支記録</h2>
-      <p class="sub">使った／もらったを記録すると、所持金が自動で増減するよ！！🧾✨ 所持金より多くは使えない仕様だよ（マイナス防止🛡️）。</p>
+      <div class="panel-head"><h2 id="txTitle">📝 収支記録</h2><button class="btn primary add-toggle" type="button" data-toggle-form="txFormWrap" aria-expanded="false">＋ 追加する</button></div>
+      <p class="sub">記録すると所持金が自動で増減します（マイナスにはなりません）</p>
+      <div class="form-wrap" id="txFormWrap" hidden>
       <div class="form-grid">
         <div><label for="txType">種類</label><select id="txType"><option value="out">💸 使った</option><option value="in">💰 もらった</option></select></div>
         <div><label for="txAmount">金額（円）</label><input id="txAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="例：300"></div>
         <div><label for="txCategory">カテゴリ</label><select id="txCategory"></select></div>
         <div><label for="txDate">日付</label><input id="txDate" type="date"></div>
         <div class="full"><label for="txMemo">メモ（任意）</label><input id="txMemo" type="text" maxlength="80" placeholder="例：ガチャ、ジュース、お手伝い"></div>
-        <div class="full"><button class="btn primary" id="txAddBtn" type="button">➕ 記録する！</button></div>
+        <div class="full"><button class="btn primary" id="txAddBtn" type="button">記録する</button></div>
       </div>
-      <div class="summary-row"><span>📅 今月の収入：<span id="monthIn">¥0</span></span><span>📅 今月の支出：<span id="monthOut">¥0</span></span></div>
+      </div>
+      <div class="summary-row"><span>今月の収入：<span id="monthIn">¥0</span></span><span>今月の支出：<span id="monthOut">¥0</span></span></div>
       <div id="catBars"></div>
       <div class="list" id="txList" style="margin-top:14px"></div>
     </section>
+  </div>
+  </div>
+
+  <div class="tab-page" id="page-goal" role="tabpanel" aria-label="目標" hidden>
+  <div class="section-grid" style="margin-top:0">
 
     <section class="panel wide" aria-labelledby="goalTitle">
-      <h2 id="goalTitle">🎯🛍️ 欲しいもの目標</h2>
-      <p class="sub">欲しいものを登録すると、あと何回のお小遣いで買えるか・買える日の予測が出るよ！！🤯🔥</p>
+      <div class="panel-head"><h2 id="goalTitle">🎯 欲しいもの目標</h2><button class="btn primary add-toggle" type="button" data-toggle-form="goalFormWrap" aria-expanded="false">＋ 追加する</button></div>
+      <p class="sub">あと何回のお小遣いで買えるか、買える日の予測が出ます</p>
+      <div class="form-wrap" id="goalFormWrap" hidden>
       <div class="form-grid">
         <div><label for="goalName">欲しいもの</label><input id="goalName" type="text" maxlength="60" placeholder="例：新しいコントローラー"></div>
         <div><label for="goalEmoji">絵文字（任意）</label><input id="goalEmoji" type="text" maxlength="8" placeholder="🎮"></div>
         <div><label for="goalPrice">値段（円）</label><input id="goalPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="例：5000"></div>
-        <div style="align-self:end"><button class="btn primary" id="goalAddBtn" type="button">🎯 目標を追加！</button></div>
+        <div style="align-self:end"><button class="btn primary" id="goalAddBtn" type="button">目標を追加</button></div>
+      </div>
       </div>
       <div class="list" id="goalList"></div>
     </section>
+  </div>
+  </div>
+
+  <div class="tab-page" id="page-future" role="tabpanel" aria-label="未来" hidden>
+  <div class="section-grid" style="margin-top:0">
 
     <section class="panel wide" aria-labelledby="simTitle">
-      <h2 id="simTitle">📈🚀 未来シミュレーション</h2>
-      <p class="sub">月＋週のお小遣いと臨時収入予定を合算した、今後12か月の所持金の推移だよ！！📊💰 1円も使わなかった場合の予測だよ🧺✨</p>
+      <h2 id="simTitle">📈 未来シミュレーション</h2>
+      <p class="sub">お小遣いと臨時収入予定を合算した、今後12か月の推移（使わなかった場合）</p>
       <canvas id="simCanvas" aria-label="今後12か月の所持金推移グラフ"></canvas>
       <div style="margin-top:14px">
-        <label for="spendSlider" style="font-weight:800">🎚️ 今 <span id="spendLabel">¥0</span> 使ったらどうなる？？🤔</label>
+        <label for="spendSlider" style="font-weight:800">今 <span id="spendLabel">¥0</span> 使ったら？</label>
         <input id="spendSlider" type="range" min="0" max="0" step="100" value="0">
       </div>
       <div class="sim-compare">
@@ -296,28 +377,38 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     </section>
 
     <section class="panel wide" aria-labelledby="calTitle2">
-      <h2 id="calTitle2">📅💰 お小遣いカレンダー</h2>
-      <p class="sub">お小遣いの日と臨時収入予定がひと目で分かるよ！！👀✨</p>
+      <h2 id="calTitle2">📅 お小遣いカレンダー</h2>
+      <p class="sub">お小遣いの日と臨時収入予定</p>
       <div class="cal-head">
         <button class="btn small" id="calPrev" type="button">◀ 前月</button>
         <strong id="calTitle"></strong>
         <span><button class="btn small" id="calToday" type="button">今日</button> <button class="btn small" id="calNext" type="button">翌月 ▶</button></span>
       </div>
       <div class="cal-grid" id="calGrid"></div>
-      <div class="legend">💰 月のお小遣い　🪙 週のお小遣い　🎁 臨時収入予定　金色の枠＝今日✨</div>
-      <h2 style="margin-top:22px">🧧🎁 臨時収入予定</h2>
-      <p class="sub">お年玉みたいな予定を登録すると、カレンダー・シミュレーション・目標予測に反映されるよ！！📈✨ 予定日が来たら受取確認も出るよ🎉</p>
+      <div class="legend">💰 月のお小遣い　🪙 週のお小遣い　🎁 臨時収入予定　金色の枠＝今日</div>
+      <div class="panel-head" style="margin-top:22px"><h2>🎁 臨時収入予定</h2><button class="btn primary add-toggle" type="button" data-toggle-form="planFormWrap" aria-expanded="false">＋ 追加する</button></div>
+      <p class="sub">お年玉などの予定。カレンダー・シミュレーション・目標予測に反映されます</p>
+      <div class="form-wrap" id="planFormWrap" hidden>
       <div class="form-grid">
         <div><label for="planName">名前</label><input id="planName" type="text" maxlength="60" placeholder="例：お年玉"></div>
         <div><label for="planAmount">金額（円）</label><input id="planAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="例：10000"></div>
         <div><label for="planDate">予定日</label><input id="planDate" type="date"></div>
-        <div style="align-self:end"><button class="btn primary" id="planAddBtn" type="button">🎁 予定を追加！</button></div>
+        <div style="align-self:end"><button class="btn primary" id="planAddBtn" type="button">予定を追加</button></div>
+      </div>
       </div>
       <div class="list" id="planList"></div>
     </section>
   </div>
-  <footer><span>💾 設定とデータはこのブラウザに保存されます（設定⑥でバックアップできるよ🛡️）</span><span id="saveStatus">まだ変更はありません</span></footer>
+  </div>
+  <footer><span>設定とデータはこのブラウザに保存されます（設定⑥でバックアップ）</span><span id="saveStatus">まだ変更はありません</span></footer>
 </div>
+
+<nav class="tab-nav" role="tablist" aria-label="画面切り替え">
+  <button class="tab-btn" type="button" role="tab" data-tab="home" aria-selected="true" aria-controls="page-home"><span class="tab-icon">🏠</span>ホーム</button>
+  <button class="tab-btn" type="button" role="tab" data-tab="record" aria-selected="false" aria-controls="page-record"><span class="tab-icon">📝</span>記録</button>
+  <button class="tab-btn" type="button" role="tab" data-tab="goal" aria-selected="false" aria-controls="page-goal"><span class="tab-icon">🎯</span>目標</button>
+  <button class="tab-btn" type="button" role="tab" data-tab="future" aria-selected="false" aria-controls="page-future"><span class="tab-icon">📈</span>未来</button>
+</nav>
 
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="modal">
@@ -517,7 +608,8 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   }
   function countdownHTML(parts) {
     const labels = ["年","月","日","時","分","秒"];
-    return parts.map((v,i) => `<div class="time-unit"><strong>${String(v).padStart(2,"0")}</strong><span>${labels[i]}</span></div>`).join("");
+    const start = (parts[0] === 0 && parts[1] === 0) ? 2 : 0;
+    return parts.slice(start).map((v,i) => `<div class="time-unit"><strong>${String(v).padStart(2,"0")}</strong><span>${labels[start+i]}</span></div>`).join("");
   }
   function dateLabel(date) {
     return new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"}).format(date);
@@ -540,11 +632,15 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     const next = getNextDate(dateValue, period, isMonthly, now);
     $(prefix+"Amount").textContent = yen(amount);
     $(prefix+"Period").textContent = isMonthly ? `${period}か月ごと` : `${period}週間ごと`;
-    $(prefix+"Countdown").innerHTML = countdownHTML(diffParts(next, now));
+    const parts = diffParts(next, now);
+    const cd = $(prefix+"Countdown");
+    cd.innerHTML = countdownHTML(parts);
+    cd.classList.toggle("many", !(parts[0] === 0 && parts[1] === 0));
     $(prefix+"Date").textContent = "予定日時： " + dateLabel(next);
     const p = projection(amount, next, 0, state.balance, isMonthly);
     $(prefix+"Projection").textContent = yen(p.balanceAfterNext);
-    $(prefix+"ProjectionNote").textContent = `今の所持金 ${yen(state.balance)} ＋ 次回 ${yen(amount)}。今後1年間で受け取る回数の目安：${p.count}回（合計 ${yen(p.total)}）。`;
+    $(prefix+"ProjectionNote").textContent = `今後1年で${p.count}回、合計 ${yen(p.total)}（使わなかった場合）`;
+    return next;
   }
   function getReferenceNow() {
     if (state.clockMode !== "manual") return new Date();
@@ -566,14 +662,23 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     const themeButton = $("themeToggleBtn");
     if (themeButton) themeButton.textContent = state.theme === "dark" ? "☀️ ライトモード" : "🌙 ダークモード";
     $("currentDate").textContent = new Intl.DateTimeFormat("ja-JP", {year:"numeric", month:"2-digit", day:"2-digit", weekday:"short"}).format(now);
-    $("currentTime").textContent = new Intl.DateTimeFormat("ja-JP", {hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"}).format(now);
+    $("currentTime").textContent = new Intl.DateTimeFormat("ja-JP", {hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).format(now);
     $("modeBtn").textContent = state.mode === "pc" ? "📱 モバイルモードへ" : "🖥️ PCモードへ";
     $("modeInput").value = state.mode;
     $("clockModeInput").value = state.clockMode || "auto";
     $("manualClockFields").style.display = state.clockMode === "manual" ? "block" : "none";
     $("currentBalance").textContent = yen(state.balance);
-    renderOne("monthly", true, now);
-    renderOne("weekly", false, now);
+    const nextMonthly = renderOne("monthly", true, now);
+    const nextWeekly = renderOne("weekly", false, now);
+    const monthlyCard = document.querySelector(".card.monthly");
+    const weeklyCard = document.querySelector(".card.weekly");
+    if (monthlyCard && weeklyCard) {
+      const monthlyFirst = nextMonthly <= nextWeekly;
+      monthlyCard.classList.toggle("is-next", monthlyFirst);
+      monthlyCard.classList.toggle("is-later", !monthlyFirst);
+      weeklyCard.classList.toggle("is-next", !monthlyFirst);
+      weeklyCard.classList.toggle("is-later", monthlyFirst);
+    }
     if (window.__nmTick) window.__nmTick(now);
   }
   function saveState(showToast = true) {
@@ -1136,10 +1241,10 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     if (Number(slider.value) > balance) slider.value = String(balance);
     const spend = Math.min(balance, Math.floor(Number(slider.value) || 0));
     $("spendLabel").textContent = yen(spend);
-    $("simNormal").textContent = `🧺 使わなかったら：3か月後 ${yen(points[3])}／1年後 ${yen(points[12])} 💰✨`;
+    $("simNormal").textContent = `使わなかったら：3か月後 ${yen(points[3])}／1年後 ${yen(points[12])}`;
     $("simSpent").textContent = spend > 0
-      ? `🎚️ 今 ${yen(spend)} 使ったら：3か月後 ${yen(points[3] - spend)}／1年後 ${yen(points[12] - spend)} 💸`
-      : "🎚️ スライダーを動かすと、使った場合と比較できるよ👀✨";
+      ? `今 ${yen(spend)} 使ったら：3か月後 ${yen(points[3] - spend)}／1年後 ${yen(points[12] - spend)}`
+      : "スライダーを動かすと、使った場合と比較できます";
     const canvas = $("simCanvas");
     const dpr = window.devicePixelRatio || 1;
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -1196,8 +1301,8 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     const node = $("budgetPerDay");
     node.textContent = yen(perDay) + " / 日";
     node.className = "big-num" + (perDay < 100 ? " warn-red" : perDay < 300 ? " warn-gold" : "");
-    $("budgetNote").textContent = `次のお小遣い（${next.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"})}）まであと${days}日⏳ 所持金 ${yen(balance)} ÷ ${days}日だよ🧮` +
-      (perDay < 100 ? " ⚠️ かなり少なめ！大事に使おう💦" : perDay < 300 ? " 👀 ちょっと少なめ、計画的にね✨" : " 😎 いいペース！✨");
+    $("budgetNote").textContent = `次のお小遣い（${next.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"})}）まであと${days}日 · 所持金 ${yen(balance)} ÷ ${days}日` +
+      (perDay < 100 ? " · かなり少なめ、大事に使おう" : perDay < 300 ? " · ちょっと少なめ、計画的に" : " · いいペース");
     const todayKey = NMCore.dateKey(now);
     const spent = data.transactions.filter(t => t.type === "out" && t.date === todayKey).reduce((s, t) => s + t.amount, 0);
     $("todaySpent").textContent = yen(spent);
@@ -1207,7 +1312,7 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   const calCursor = (() => { const n = getReferenceNow(); return { y: n.getFullYear(), m: n.getMonth() }; })();
   function renderCalendar() {
     const { y, m } = calCursor;
-    $("calTitle").textContent = `${y}年${m + 1}月 📅`;
+    $("calTitle").textContent = `${y}年${m + 1}月`;
     const first = new Date(y, m, 1);
     const start = NMCore.addDaysD(first, -first.getDay());
     const end = NMCore.addDaysD(start, 42);
@@ -1354,6 +1459,52 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     const tm = state.theme + "/" + state.mode;
     if (tm !== lastThemeMode) { lastThemeMode = tm; renderSim(); }
   };
+
+  /* --- UI整理: タブ切り替え・フォーム折りたたみ --- */
+  const TAB_NAMES = ["home", "record", "goal", "future"];
+  let currentTab = "home";
+  function switchTab(name, updateHash = true) {
+    if (!TAB_NAMES.includes(name)) name = "home";
+    currentTab = name;
+    for (const t of TAB_NAMES) {
+      const page = $("page-" + t);
+      if (page) page.hidden = t !== name;
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.setAttribute("aria-selected", btn.dataset.tab === name ? "true" : "false");
+    });
+    if (updateHash) {
+      const hash = name === "home" ? "" : "#" + name;
+      if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
+    }
+    window.scrollTo(0, 0);
+    if (name === "future") requestAnimationFrame(() => renderSim());
+  }
+  window.__nmSwitchTab = switchTab;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+  window.addEventListener("hashchange", () => switchTab(location.hash.replace("#", "") || "home", false));
+  function setFormOpen(wrapId, open) {
+    const wrap = $(wrapId);
+    if (!wrap) return;
+    wrap.hidden = !open;
+    document.querySelectorAll(`[data-toggle-form="${wrapId}"]`).forEach(btn => {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "閉じる" : "＋ 追加する";
+    });
+    if (open) {
+      const first = wrap.querySelector("input, select");
+      if (first) first.focus({ preventScroll: true });
+    }
+  }
+  window.__nmSetFormOpen = setFormOpen;
+  document.querySelectorAll("[data-toggle-form]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const wrap = $(btn.dataset.toggleForm);
+      setFormOpen(btn.dataset.toggleForm, !!(wrap && wrap.hidden));
+    });
+  });
   $("txType").addEventListener("change", fillCategories);
   $("txAddBtn").addEventListener("click", () => {
     const amount = Math.floor(Number($("txAmount").value));
@@ -1362,6 +1513,7 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     if (!NMCore.parseDateKey(date)) { showToast("⚠️ 日付を確認してね📅🙏", true); return; }
     if (addTransaction($("txType").value, amount, $("txCategory").value, $("txMemo").value.trim(), date)) {
       $("txAmount").value = ""; $("txMemo").value = "";
+      setFormOpen("txFormWrap", false);
       showToast("📝✨ 記録したよ！！所持金も更新済み💰");
     }
   });
@@ -1373,6 +1525,7 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     data.goals.push({ id: uid(), name, emoji: $("goalEmoji").value.trim() || "🎯", price, celebrated: false });
     saveData(); renderAll();
     $("goalName").value = ""; $("goalEmoji").value = ""; $("goalPrice").value = "";
+    setFormOpen("goalFormWrap", false);
     showToast("🎯✨ 目標を追加したよ！！貯めようTK！！🔥");
   });
   $("planAddBtn").addEventListener("click", () => {
@@ -1385,6 +1538,7 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
     data.plans.push({ id: uid(), name, amount, date, status: "pending" });
     saveData(); renderAll();
     $("planName").value = ""; $("planAmount").value = ""; $("planDate").value = "";
+    setFormOpen("planFormWrap", false);
     showToast("🎁✨ 臨時収入予定を追加したよ！！");
   });
   $("noSpendBtn").addEventListener("click", () => {
@@ -1411,6 +1565,7 @@ body.mobile-mode .cal-cell{min-height:50px;padding:4px;font-size:.78rem}
   $("txDate").value = NMCore.dateKey(getReferenceNow());
   $("notifyStatus").textContent = notifyStatusText();
   renderAll();
+  switchTab(location.hash.replace("#", "") || "home", false);
 
   render();
   saveState(false);
